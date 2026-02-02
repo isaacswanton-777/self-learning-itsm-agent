@@ -9,18 +9,26 @@ A **self-improving IT Service Management agent** that uses a modular skills arch
 ## ✨ Features
 
 - **🎫 Ticket Processing** - Parse, categorize, route, and suggest resolutions for ITSM tickets
-- **📚 Skills Architecture** - Modular skills in Markdown format for easy customization
-- **🧠 Learning Loop** - Automatically proposes new skills when it identifies patterns
-- **👤 Human-in-the-Loop** - Review and approve proposed skills before deployment
-- **🖥️ Web Dashboard** - Real-time ticket processing and skills management UI
+- **📚 Dual Architecture** - Choose between Skills (V1) or Agents.md (V2) patterns
+- **🧠 Learning Loop** - Automatically proposes improvements when it identifies patterns
+- **👤 Human-in-the-Loop** - Review and approve proposed changes before deployment
+- **🖥️ Web Dashboard** - Real-time ticket processing and management UI
+
+## 🏗️ Architecture Options
+
+This project supports two architectural patterns for comparison:
+
+| Architecture | Description | Best For |
+|-------------|-------------|----------|
+| **Skills (V1)** | Modular SKILL.md files in `.agent/skills/` | Large teams, complex projects |
+| **Agents.md (V2)** | Single AGENTS.md file at repo root | Solo devs, simpler projects |
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
 - Python 3.10+
-- [Ollama](https://ollama.ai) installed and running
-- A model pulled (e.g., `ollama pull llama3.2:3b`)
+- [Gemini API Key](https://aistudio.google.com/apikey) from Google AI Studio
 
 ### Installation
 
@@ -36,59 +44,101 @@ python -m venv .venv
 
 # Install dependencies
 pip install -r requirements.txt
+
+# Set up environment
+cp .env.example .env
+# Edit .env and add your GEMINI_API_KEY
 ```
 
 ### Running
 
 ```bash
-# Start the backend server
+# Start V1 (Skills Architecture) on port 8000
 python backend/main.py
 
+# OR Start V2 (Agents.md Architecture) on port 8001
+python backend-v2/main.py
+
 # Open the UI in your browser
-# Navigate to http://localhost:8000
+# Navigate to http://localhost:8000 (V1) or http://localhost:8001 (V2)
+```
+
+### Compare Architectures
+
+```bash
+# Run both architectures on the same tickets and generate comparison report
+python compare_architectures.py
 ```
 
 ## 📁 Project Structure
 
 ```
 self-learning-itsm-agent/
-├── .agent/skills/        # Agent Skills (SKILL.md files)
+├── AGENTS.md             # V2: Unified agent instructions
+├── .agent/skills/        # V1: Agent Skills (SKILL.md files)
 │   ├── categorization/   # Ticket categorization skill
 │   ├── resolution/       # Resolution suggestion skill
 │   ├── routing/          # Ticket routing skill
 │   └── ticket-parser/    # Ticket parsing skill
-├── backend/              # FastAPI backend
+├── backend/              # V1: Skills-based FastAPI backend
 │   ├── main.py           # Application entry point
 │   ├── models.py         # Pydantic models
 │   ├── routers/          # API routes
-│   └── services/         # Business logic
+│   └── services/         # Business logic (skill_loader, etc.)
+├── backend-v2/           # V2: Agents.md-based FastAPI backend
+│   ├── main.py           # Application entry point (port 8001)
+│   ├── routers/          # API routes (agent.py, tickets.py)
+│   └── services/         # Business logic (agent_orchestrator, etc.)
 ├── frontend/             # Web UI
 │   ├── index.html        # Main dashboard
 │   ├── css/              # Stylesheets
 │   └── js/               # JavaScript
-└── data/                 # Data storage
-    ├── sample_tickets.json
-    ├── proposed_skills/  # Runtime-generated skill proposals
-    └── reports/          # Processing reports
+├── data/                 # Data storage
+│   ├── sample_tickets.json
+│   ├── proposed_skills/  # V1: Runtime-generated skill proposals
+│   ├── proposed_updates/ # V2: Runtime-generated AGENTS.md updates
+│   └── reports/          # Processing reports
+└── compare_architectures.py  # Run both and compare results
 ```
 
 ## 🔌 API Endpoints
 
+### V1 (Skills Architecture)
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `POST` | `/api/tickets/process` | Process a single ticket |
+| `POST` | `/api/tickets/upload` | Upload tickets (JSON/CSV) |
+| `POST` | `/api/tickets/process/{run_id}` | Process uploaded tickets |
 | `GET` | `/api/skills` | List all available skills |
 | `GET` | `/api/skills/proposed` | List proposed skills pending approval |
 | `POST` | `/api/skills/approve/{id}` | Approve a proposed skill |
-| `DELETE` | `/api/skills/proposed/{id}` | Reject a proposed skill |
+
+### V2 (Agents.md Architecture)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/tickets/upload` | Upload tickets (JSON/CSV) |
+| `POST` | `/api/tickets/process/{run_id}` | Process uploaded tickets |
+| `GET` | `/api/agent/context` | View current AGENTS.md content |
+| `GET` | `/api/agent/proposed-updates` | List proposed AGENTS.md updates |
+| `POST` | `/api/agent/approve-update/{id}` | Apply update to AGENTS.md |
+| `POST` | `/api/agent/reload` | Hot-reload AGENTS.md |
 
 ## 🧠 How Learning Works
 
-1. **Process Tickets** - The agent processes incoming ITSM tickets using existing skills
-2. **Detect Patterns** - When the agent encounters repeated failures or new patterns, it identifies learning opportunities
-3. **Propose Skills** - New skill proposals are generated and saved for review
-4. **Human Review** - Administrators review and approve/reject proposed skills
-5. **Deploy** - Approved skills are added to the active skill set
+### V1 (Skills)
+1. **Process Tickets** - Agent uses loaded SKILL.md files
+2. **Detect Patterns** - Failures are analyzed for patterns
+3. **Propose Skills** - New SKILL.md files are generated
+4. **Human Review** - Approve/reject proposed skills
+5. **Deploy** - Approved skills added to `.agent/skills/`
+
+### V2 (Agents.md)
+1. **Process Tickets** - Agent uses AGENTS.md context
+2. **Detect Patterns** - Failures are analyzed for patterns
+3. **Propose Updates** - Edits to AGENTS.md are proposed
+4. **Human Review** - Approve/reject proposed updates
+5. **Deploy** - Approved updates appended to AGENTS.md
 
 ## 🤝 Contributing
 
@@ -107,4 +157,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - Built with [FastAPI](https://fastapi.tiangolo.com/)
-- Powered by [Ollama](https://ollama.ai) for local LLM inference
+- Powered by [Google Gemini API](https://ai.google.dev/) for LLM inference
+

@@ -11,9 +11,9 @@ Orchestrates ticket processing through the skills pipeline:
 
 import json
 from typing import List, Optional, Dict, Any
-from ..models import Ticket, TicketPrediction, ProcessingResult
-from .skill_loader import skill_loader
-from .ollama_client import ollama_client
+from backend.models import Ticket, TicketPrediction, ProcessingResult
+from backend.services.skill_loader import skill_loader
+from backend.services.gemini_client import gemini_client
 
 
 class TicketProcessor:
@@ -40,7 +40,7 @@ class TicketProcessor:
         prompt = self._build_ticket_prompt(ticket)
         
         # Get prediction from LLM
-        prediction_data = await ollama_client.generate_json(
+        prediction_data = await gemini_client.generate_json(
             prompt=prompt,
             system_prompt=system_prompt
         )

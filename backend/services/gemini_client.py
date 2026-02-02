@@ -1,22 +1,32 @@
 """
-Ollama LLM Client
+Gemini LLM Client
 
-Provides interface to Ollama for local LLM inference.
+Provides interface to Google's Gemini API for LLM inference.
+Replaces the Ollama client with cloud-based Gemini API.
 """
 
-import httpx
 import json
-from typing import Optional, List, Dict, Any
-from ..config import OLLAMA_BASE_URL, OLLAMA_MODEL
+from typing import Optional, Dict, Any
+import google.generativeai as genai
+from backend.config import GEMINI_API_KEY, GEMINI_MODEL
 
 
-class OllamaClient:
-    """Client for Ollama local LLM inference"""
+class GeminiClient:
+    """Client for Google Gemini API inference"""
     
-    def __init__(self, base_url: str = OLLAMA_BASE_URL, model: str = OLLAMA_MODEL):
-        self.base_url = base_url.rstrip('/')
-        self.model = model
-        self._client = httpx.AsyncClient(timeout=120.0)
+    def __init__(self, api_key: str = GEMINI_API_KEY, model: str = GEMINI_MODEL):
+        self.api_key = api_key
+        self.model_name = model
+        self._configured = False
+        self._configure()
+    
+    def _configure(self):
+        """Configure the Gemini API with the API key"""
+        if self.api_key:
+            genai.configure(api_key=self.api_key)
+            self._configured = True
+        else:
+            print("Warning: GEMINI_API_KEY not set. API calls will fail.")
     
     async def generate(
         self,
@@ -26,32 +36,25 @@ class OllamaClient:
         max_tokens: int = 2048
     ) -> str:
         """Generate a response from the LLM"""
-        messages = []
-        
-        if system_prompt:
-            messages.append({"role": "system", "content": system_prompt})
-        
-        messages.append({"role": "user", "content": prompt})
+        if not self._configured:
+            return "Error: Gemini API key not configured. Set GEMINI_API_KEY environment variable."
         
         try:
-            response = await self._client.post(
-                f"{self.base_url}/api/chat",
-                json={
-                    "model": self.model,
-                    "messages": messages,
-                    "stream": False,
-                    "options": {
-                        "temperature": temperature,
-                        "num_predict": max_tokens
-                    }
-                }
+            model = genai.GenerativeModel(
+                model_name=self.model_name,
+                system_instruction=system_prompt if system_prompt else None,
+                generation_config=genai.GenerationConfig(
+                    temperature=temperature,
+                    max_output_tokens=max_tokens,
+                )
             )
-            response.raise_for_status()
-            result = response.json()
-            return result.get("message", {}).get("content", "")
-        except httpx.HTTPError as e:
-            print(f"Ollama request failed: {e}")
-            return f"Error: Could not connect to Ollama. Make sure it's running at {self.base_url}"
+            
+            response = await model.generate_content_async(prompt)
+            return response.text
+            
+        except Exception as e:
+            print(f"Gemini request failed: {e}")
+            return f"Error: Could not connect to Gemini API. {str(e)}"
     
     async def generate_json(
         self,
@@ -106,21 +109,18 @@ class OllamaClient:
             return {"error": "Failed to parse JSON", "raw_response": response}
     
     async def check_connection(self) -> bool:
-        """Check if Ollama is running and the model is available"""
+        """Check if Gemini API is accessible and the model is available"""
+        if not self._configured:
+            return False
+        
         try:
-            response = await self._client.get(f"{self.base_url}/api/tags")
-            if response.status_code == 200:
-                models = response.json().get("models", [])
-                model_names = [m.get("name", "") for m in models]
-                return any(self.model in name for name in model_names)
+            model = genai.GenerativeModel(model_name=self.model_name)
+            response = await model.generate_content_async("Say 'OK' if you can hear me.")
+            return response.text is not None
+        except Exception as e:
+            print(f"Gemini connection check failed: {e}")
             return False
-        except:
-            return False
-    
-    async def close(self):
-        """Close the HTTP client"""
-        await self._client.aclose()
 
 
 # Singleton instance
-ollama_client = OllamaClient()
+gemini_client = GeminiClient()

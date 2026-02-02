@@ -4,19 +4,24 @@ ITSM Learning Agent - FastAPI Backend
 Main application entry point with static file serving for the frontend.
 """
 
+import sys
 from pathlib import Path
+
+# Add the project root to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-from .routers import tickets, skills
-from .services.ollama_client import ollama_client
-from .config import HOST, PORT
+from backend.routers import tickets, skills
+from backend.services.gemini_client import gemini_client
+from backend.config import HOST, PORT
 
 app = FastAPI(
     title="ITSM Learning Agent",
-    description="A self-improving IT Service Management agent using Claude Skills architecture",
+    description="A self-improving IT Service Management agent using Skills architecture",
     version="1.0.0"
 )
 
@@ -52,20 +57,16 @@ if FRONTEND_DIR.exists():
 @app.get("/api/health")
 async def health_check():
     """Health check endpoint"""
-    ollama_available = await ollama_client.check_connection()
+    gemini_available = await gemini_client.check_connection()
     return {
-        "status": "healthy",
-        "ollama_available": ollama_available,
-        "message": "Ollama is running" if ollama_available else "Ollama not available - make sure it's running"
+        "status": "healthy" if gemini_available else "degraded",
+        "gemini_available": gemini_available,
+        "message": "Gemini API connected" if gemini_available else "Gemini API not available - check your API key"
     }
-
-
-@app.on_event("shutdown")
-async def shutdown():
-    """Cleanup on shutdown"""
-    await ollama_client.close()
 
 
 if __name__ == "__main__":
     import uvicorn
+    print(f"🚀 Starting ITSM Agent V1 (Skills architecture) on {HOST}:{PORT}")
     uvicorn.run(app, host=HOST, port=PORT)
+

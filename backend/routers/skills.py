@@ -8,9 +8,9 @@ from typing import List
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from ..models import SkillMetadata, ProposedSkill
-from ..services.skill_loader import skill_loader
-from ..services.learning_engine import learning_engine
+from backend.models import SkillMetadata, ProposedSkill
+from backend.services.skill_loader import skill_loader
+from backend.services.learning_engine import learning_engine
 
 router = APIRouter(prefix="/api/skills", tags=["skills"])
 

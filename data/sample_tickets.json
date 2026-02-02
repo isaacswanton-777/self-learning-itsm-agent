@@ -89,6 +89,97 @@
             "actual_category": "Incident",
             "actual_routing": "Desktop Support",
             "actual_resolution": "Restarted print spooler and re-added printer to network"
+        },
+        {
+            "id": "TKT-011",
+            "title": "Need VPN access for remote work",
+            "description": "I will be working remotely starting next week. I need VPN access configured on my laptop. My manager has already approved this request.",
+            "created_at": "2026-01-28T13:30:00Z",
+            "actual_category": "Service Request",
+            "actual_routing": "Network Team",
+            "actual_resolution": "Configured VPN client and provided access credentials"
+        },
+        {
+            "id": "TKT-012",
+            "title": "Website is down - customers cannot place orders",
+            "description": "Our e-commerce website is returning 503 errors since 2pm. Customers are calling and complaining they cannot place orders. This is a critical business impact!",
+            "created_at": "2026-01-28T14:00:00Z",
+            "actual_category": "Incident",
+            "actual_routing": "Server Team",
+            "actual_resolution": "Scaled up web server instances and fixed load balancer configuration"
+        },
+        {
+            "id": "TKT-013",
+            "title": "Scheduled server maintenance notification",
+            "description": "We need to schedule downtime for the HR database server this weekend for security patching. Expected window is Saturday 2am-6am. Please notify affected users.",
+            "created_at": "2026-01-28T14:30:00Z",
+            "actual_category": "Change Request",
+            "actual_routing": "Server Team",
+            "actual_resolution": "Scheduled maintenance and sent notifications to stakeholders"
+        },
+        {
+            "id": "TKT-014",
+            "title": "Monitor flickering and display issues",
+            "description": "My monitor has been flickering randomly throughout the day. Sometimes the screen goes black for a second then comes back. It's giving me headaches.",
+            "created_at": "2026-01-28T15:00:00Z",
+            "actual_category": "Incident",
+            "actual_routing": "Desktop Support",
+            "actual_resolution": "Replaced faulty display cable and updated graphics drivers"
+        },
+        {
+            "id": "TKT-015",
+            "title": "Request access to SharePoint site",
+            "description": "I need access to the Finance team's SharePoint site to view the quarterly reports. My manager is John Davis in Accounting.",
+            "created_at": "2026-01-28T15:30:00Z",
+            "actual_category": "Service Request",
+            "actual_routing": "Level 1 Service Desk",
+            "actual_resolution": "Granted read access after manager approval verification"
+        },
+        {
+            "id": "TKT-016",
+            "title": "Multiple failed login attempts on admin account",
+            "description": "Our security monitoring tool detected 50+ failed login attempts on the domain admin account from IP 192.168.50.100 in the last hour. This looks like a brute force attack.",
+            "created_at": "2026-01-28T16:00:00Z",
+            "actual_category": "Incident",
+            "actual_routing": "Security Team",
+            "actual_resolution": "Blocked IP address, reset admin credentials, and initiated security investigation"
+        },
+        {
+            "id": "TKT-017",
+            "title": "Request for additional storage quota",
+            "description": "My OneDrive is almost full and I need more storage for work files. Currently at 95% of my 100GB quota. I work with large video files for marketing.",
+            "created_at": "2026-01-28T16:30:00Z",
+            "actual_category": "Service Request",
+            "actual_routing": "Level 1 Service Desk",
+            "actual_resolution": "Increased OneDrive quota to 500GB per department policy"
+        },
+        {
+            "id": "TKT-018",
+            "title": "Teams calls keep dropping",
+            "description": "Every time I join a Microsoft Teams meeting, the call drops after about 5 minutes. Audio cuts out first, then video freezes, then I get disconnected. Happening for 3 days now.",
+            "created_at": "2026-01-28T17:00:00Z",
+            "actual_category": "Incident",
+            "actual_routing": "Network Team",
+            "actual_resolution": "Identified QoS policy issue affecting video traffic, updated network configuration"
+        },
+        {
+            "id": "TKT-019",
+            "title": "Database upgrade planning",
+            "description": "We need to upgrade the production Oracle database from version 19c to 21c. This requires weekend downtime and needs to be coordinated with the application team.",
+            "created_at": "2026-01-28T17:30:00Z",
+            "actual_category": "Change Request",
+            "actual_routing": "Database Team",
+            "actual_resolution": "Created change request and scheduled upgrade for next maintenance window"
+        },
+        {
+            "id": "TKT-020",
+            "title": "Keyboard not responding",
+            "description": "My wireless keyboard stopped working this morning. I've replaced the batteries and tried reconnecting but nothing works. Using a Logitech MX Keys.",
+            "created_at": "2026-01-28T18:00:00Z",
+            "actual_category": "Incident",
+            "actual_routing": "Desktop Support",
+            "actual_resolution": "Replaced USB receiver and reset Bluetooth pairing"
         }
     ]
 }
+

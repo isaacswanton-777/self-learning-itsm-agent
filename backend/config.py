@@ -1,9 +1,13 @@
 import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Base paths
 BASE_DIR = Path(__file__).parent.parent
-SKILLS_DIR = BASE_DIR / ".claude" / "skills"
+SKILLS_DIR = BASE_DIR / ".agent" / "skills"
 DATA_DIR = BASE_DIR / "data"
 TICKETS_DIR = DATA_DIR / "tickets"
 PROPOSED_SKILLS_DIR = DATA_DIR / "proposed_skills"
@@ -13,9 +17,9 @@ REPORTS_DIR = DATA_DIR / "reports"
 for dir_path in [SKILLS_DIR, TICKETS_DIR, PROPOSED_SKILLS_DIR, REPORTS_DIR]:
     dir_path.mkdir(parents=True, exist_ok=True)
 
-# Ollama configuration
-OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
+# Gemini API configuration
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
 
 # Server configuration
 HOST = os.getenv("HOST", "0.0.0.0")

@@ -12,8 +12,8 @@ import yaml
 import re
 from pathlib import Path
 from typing import Dict, List, Optional
-from ..config import SKILLS_DIR, PROPOSED_SKILLS_DIR
-from ..models import SkillMetadata
+from backend.config import SKILLS_DIR, PROPOSED_SKILLS_DIR
+from backend.models import SkillMetadata
 
 
 class SkillLoader:

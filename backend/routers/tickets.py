@@ -13,10 +13,10 @@ from typing import List
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from pydantic import BaseModel
 
-from ..models import Ticket, ProcessingResult, ProcessingRun
-from ..services.ticket_processor import ticket_processor
-from ..services.learning_engine import learning_engine
-from ..config import TICKETS_DIR, REPORTS_DIR
+from backend.models import Ticket, ProcessingResult, ProcessingRun
+from backend.services.ticket_processor import ticket_processor
+from backend.services.learning_engine import learning_engine
+from backend.config import TICKETS_DIR, REPORTS_DIR
 
 router = APIRouter(prefix="/api/tickets", tags=["tickets"])
 

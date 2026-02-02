@@ -13,9 +13,9 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any
-from ..config import PROPOSED_SKILLS_DIR
-from ..models import ProcessingResult, ProposedSkill
-from .ollama_client import ollama_client
+from backend.config import PROPOSED_SKILLS_DIR
+from backend.models import ProcessingResult, ProposedSkill
+from backend.services.gemini_client import gemini_client
 
 
 # Skill template for generated skills - matches base skill format
@@ -165,7 +165,7 @@ Respond with JSON:
 Identify the patterns that led to incorrect predictions and provide clear rules to prevent similar errors.
 Respond with ONLY valid JSON, no markdown formatting."""
         
-        response = await ollama_client.generate_json(
+        response = await gemini_client.generate_json(
             prompt=prompt,
             system_prompt=system_prompt
         )
